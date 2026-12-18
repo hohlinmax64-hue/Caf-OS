@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+
+    /* ==========================================================
+       1. PRIMITIVES — raw palette, don't use directly in components
+       ========================================================== */
+
+    /* Orange (brand) */
+    --orange-300: #FFB066;
+    --orange-400: #FFA24C;
+    --orange-500: #FF7A1A;
+    --orange-600: #FF6A00;
+    --orange-700: #C2570A;
+
+    /* Peach (backgrounds, tints) */
+    --peach-50:  #FFF8EE;
+    --peach-100: #FFF1E2;
+    --peach-200: #FFE9D2;
+    --peach-300: #FFE0BF;
+    --peach-400: #FFD3A8;
+    --peach-500: #FFC594;
+
+    /* Brown (text, neutrals) */
+    --brown-900: #3B2412;
+    --brown-700: #7A4A22;
+    --brown-500: #9A6B43;
+    --brown-300: #B59C86;
+    --brown-200: #EADBCB;
+
+    /* Green (success) */
+    --green-500: #2FA36B;
+    --green-100: #E3F6EC;
+
+    /* Red (danger) */
+    --red-500: #E5484D;
+    --red-100: #FFE1DD;
+
+
+    /* ==========================================================
+       2. SEMANTIC — use these in components
+       ========================================================== */
+
+    /* ---------- Background (app) ---------- */
+    --bg-app-start: var(--peach-50);
+    --bg-app-mid:   var(--peach-200);
+    --bg-app-end:   var(--peach-400);
+    --gradient-app: linear-gradient(135deg, var(--bg-app-start), var(--bg-app-mid) 50%, var(--bg-app-end));
+
+    /* ---------- Accent (brand color, gradients) ---------- */
+    --accent-start: var(--orange-400);
+    --accent-end:   var(--orange-600);
+    --accent-solid: var(--orange-500);
+    --accent-soft:  var(--orange-300);
+    --gradient-accent: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+
+    /* ---------- Surfaces (cards, sidebar, tiles) ---------- */
+    --surface-glass:        rgba(255, 255, 255, 0.72); /* cards */
+    --surface-sidebar:      rgba(255, 255, 255, 0.58);
+    --surface-tile:         var(--peach-300);          /* product image tile */
+    --surface-tint:         var(--peach-100);          /* subtle highlight blocks */
+    --surface-selected:     var(--peach-200);          /* selected row / segmented bg */
+    --surface-border-glass: #FFFFFF;
+
+    /* ---------- Text ---------- */
+    --text-primary:   var(--brown-900);
+    --text-secondary: var(--brown-500);
+    --text-nav:       var(--brown-700);
+    --text-accent:    var(--orange-700);
+    --text-disabled:  var(--brown-300);
+    --text-on-accent: #FFFFFF;
+
+    /* ---------- Borders ---------- */
+    --border-soft:  var(--peach-500);
+    --border-input: #FFD0A8;
+    --border-focus: var(--accent-solid);
+
+    /* ---------- Buttons ---------- */
+    --btn-primary-bg:        var(--gradient-accent);
+    --btn-primary-text:      var(--text-on-accent);
+    --btn-secondary-bg:      rgba(255, 255, 255, 0.8);
+    --btn-secondary-border:  var(--border-soft);
+    --btn-secondary-text:    var(--text-accent);
+    --btn-disabled-bg:       var(--brown-200);
+    --btn-disabled-text:     var(--text-disabled);
+
+    /* ---------- Status (success / danger / stock) ---------- */
+    --state-success:        var(--green-500);
+    --state-success-bg:     var(--green-100);
+    --state-danger:         var(--red-500);
+    --state-danger-bg:      var(--red-100);
+    --state-low-stock-bar:  #FF8A3D;
+    --state-unavailable-bg: var(--brown-200);
+
+    /* ---------- Shadows ---------- */
+    --shadow-card: 0 8px 28px rgba(224, 119, 31, 0.14);
+
+    /* ---------- Radius ---------- */
+    --radius-sm:   12px;
+    --radius-md:   16px;
+    --radius-lg:   22px;
+    --radius-xl:   28px;
+    --radius-pill: 999px;
+
+    /* ---------- Typography ---------- */
+    --font-family: Manrope, Inter, Arial, sans-serif;
+
+    @theme {
+        /* Gradients */
+        --background-image-gradient-app: var(--gradient-app);
+        --background-image-gradient-accent: var(--gradient-accent);
+
+        /* Primitive colors */
+        --color-orange-300: var(--orange-300);
+        --color-orange-400: var(--orange-400);
+        --color-orange-500: var(--orange-500);
+        --color-orange-600: var(--orange-600);
+        --color-orange-700: var(--orange-700);
+
+        --color-peach-50: var(--peach-50);
+        --color-peach-100: var(--peach-100);
+        --color-peach-200: var(--peach-200);
+        --color-peach-300: var(--peach-300);
+        --color-peach-400: var(--peach-400);
+        --color-peach-500: var(--peach-500);
+
+        --color-brown-900: var(--brown-900);
+        --color-brown-700: var(--brown-700);
+        --color-brown-500: var(--brown-500);
+        --color-brown-300: var(--brown-300);
+        --color-brown-200: var(--brown-200);
+
+        --color-green-500: var(--green-500);
+        --color-green-100: var(--green-100);
+
+        --color-red-500: var(--red-500);
+        --color-red-100: var(--red-100);
+
+        /* Background */
+        --color-bg-app-start: var(--bg-app-start);
+        --color-bg-app-mid: var(--bg-app-mid);
+        --color-bg-app-end: var(--bg-app-end);
+
+        /* Accent */
+        --color-accent-start: var(--accent-start);
+        --color-accent-end: var(--accent-end);
+        --color-accent: var(--accent-solid);
+        --color-accent-soft: var(--accent-soft);
+
+        /* Surfaces */
+        --color-surface-glass: var(--surface-glass);
+        --color-surface-sidebar: var(--surface-sidebar);
+        --color-surface-tile: var(--surface-tile);
+        --color-surface-tint: var(--surface-tint);
+        --color-surface-selected: var(--surface-selected);
+        --color-surface-border-glass: var(--surface-border-glass);
+
+        /* Text */
+        --color-text-primary: var(--text-primary);
+        --color-text-secondary: var(--text-secondary);
+        --color-text-nav: var(--text-nav);
+        --color-text-accent: var(--text-accent);
+        --color-text-disabled: var(--text-disabled);
+        --color-text-on-accent: var(--text-on-accent);
+
+        /* Borders */
+        --color-border-soft: var(--border-soft);
+        --color-border-input: var(--border-input);
+        --color-border-focus: var(--border-focus);
+
+         /* Buttons */
+        --color-btn-primary-bg: var(--btn-primary-bg);
+        --color-btn-primary-text: var(--btn-primary-text);
+        --color-btn-secondary-bg: var(--btn-secondary-bg);
+        --color-btn-secondary-border: var(--btn-secondary-border);
+        --color-btn-secondary-text: var(--btn-secondary-text);
+        --color-btn-disabled-bg: var(--btn-disabled-bg);
+        --color-btn-disabled-text: var(--btn-disabled-text);
+
+        /* Status */
+        --color-success: var(--state-success);
+        --color-success-bg: var(--state-success-bg);
+
+        --color-danger: var(--state-danger);
+        --color-danger-bg: var(--state-danger-bg);
+
+        --color-low-stock-bar: var(--state-low-stock-bar);
+        --color-unavailable-bg: var(--state-unavailable-bg);
+
+        /* Typography */
+        --font-family-app: var(--font-family);
+        --font-manrope: var(--font-family);
+
+        /* Shadows */
+        --shadow-card: var(--shadow-card);
+
+        /* Radius */
+        --radius-sm: 12px;
+        --radius-md: 16px;
+        --radius-lg: 22px;
+        --radius-xl: 28px;
+        --radius-pill: 999px;
+    }
+}
+
+
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background-image: url("./app/assets/bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
