@@ -20,6 +20,7 @@
     --peach-300: #FFE0BF;
     --peach-400: #FFD3A8;
     --peach-500: #FFC594;
+    --gradient-white: linear-gradient(135deg, var(--peach-50) var(--peach-100));
 
     /* Brown (text, neutrals) */
     --brown-900: #3B2412;
@@ -109,6 +110,7 @@
         /* Gradients */
         --background-image-gradient-app: var(--gradient-app);
         --background-image-gradient-accent: var(--gradient-accent);
+        --background-image-accent: var(--gradient-white);
 
         /* Primitive colors */
         --color-orange-300: var(--orange-300);
@@ -202,8 +204,6 @@
         --radius-pill: 999px;
     }
 }
-
-
 
 body {
     width: 100%;

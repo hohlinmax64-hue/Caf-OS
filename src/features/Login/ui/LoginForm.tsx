@@ -1,13 +1,13 @@
-import Button from "../../shared/ui/Button/Button.tsx";
+import Button from "../../../shared/ui/Button/Button.tsx";
 import useLoginState from "../modal/useLoginState.ts";
-import Input from "../../shared/ui/Input/Input.tsx";
-import Logo from '../../app/assets/logo_2.png'
+import Input from "../../../shared/ui/Input/Input.tsx";
+import Logo from '../../../app/assets/logo_2.png'
 
-import Img_1 from '../../app/assets/img_1.png'
-import Img_2 from '../../app/assets/img_2.png'
-import Img_3 from '../../app/assets/img_3.png'
+import Img_1 from '../../../app/assets/img_1.png'
+import Img_2 from '../../../app/assets/img_2.png'
+import Img_3 from '../../../app/assets/img_3.png'
 
-import Element from '../../app/assets/el.png'
+import Element from '../../../app/assets/el.png'
 import {useState} from "react";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -16,7 +16,7 @@ export default function LoginForm() {
     const { register, handleSubmit, errors, onSubmitHandler, watchPass } = useLoginState()
 
     return (
-        <div className="my-10 mx-auto bg-white w-250 h-175 rounded-lg p-4 flex gap-11">
+        <div className="mx-auto bg-white w-250 h-175 rounded-lg p-4 flex gap-11">
             <div className="relative w-100 h-167 text-white bg-[image:var(--background-image-gradient-accent)] rounded-[image:var(--radius-md)] pl-8 py-8 pr-11">
                 <div className='flex items-center gap-3 mb-10'>
                     <img src={Logo} alt='logo' className='w-10 h-10'/>
@@ -41,7 +41,7 @@ export default function LoginForm() {
                     ))}
                 </div>
             </div>
-            <img className='w-100 absolute bottom-13' src={Element}/>
+            <img className='w-100 absolute bottom-15' src={Element}/>
             {/* =====================*/}
             <form className='mt-11 w-125' onSubmit={handleSubmit(onSubmitHandler)}>
                 <div className='mb-5'>
@@ -91,7 +91,7 @@ export default function LoginForm() {
                     </div>
                     <button
                         type="button"
-                        className="absolute right-65 top-1/2 mt-3.5 -translate-y-1/2 text-brown-300"
+                        className="absolute right-65 top-1/2 text-brown-300"
                         onClick={() => setShowPassword(prev => !prev)}
                     >
                         {showPassword ? <Eye /> : <EyeOff />}
